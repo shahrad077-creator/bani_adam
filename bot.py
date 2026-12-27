@@ -6,11 +6,27 @@ from telegram.ext import Application, CommandHandler, CallbackQueryHandler, Cont
 BOT_TOKEN = "9028847840:AAH9RVNnME2F9CN_JGFPC99tmyYcX0Y7VI0"
 WEBAPP_URL = "https://shahrad077-creator.github.io/bani_adam/"
 
-LANG_NAMES = {
-    "fa": "فارسی",
-    "en": "English",
-    "ru": "Русский",
-    "es": "Español",
+TEXTS = {
+    "fa": {
+        "choose": "🌐 زبان خود را انتخاب کنید:",
+        "open": "برای دیدن شعر «بنی‌آدم» روی دکمه زیر بزنید:",
+        "btn": "📖 باز کردن بنی‌آدم",
+    },
+    "en": {
+        "choose": "🌐 Choose your language:",
+        "open": "To see the poem “Bani Adam”, tap the button below:",
+        "btn": "📖 Open Bani Adam",
+    },
+    "ru": {
+        "choose": "🌐 Выберите язык:",
+        "open": "Чтобы увидеть стихотворение «Бени Адам», нажмите кнопку ниже:",
+        "btn": "📖 Открыть Бени Адам",
+    },
+    "es": {
+        "choose": "🌐 Elige tu idioma:",
+        "open": "Para ver el poema «Bani Adam», toca el botón de abajo:",
+        "btn": "📖 Abrir Bani Adam",
+    },
 }
 
 logging.basicConfig(
@@ -32,7 +48,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         ],
     ]
     await update.message.reply_text(
-        "🌐 زبان خود را انتخاب کنید:",
+        TEXTS["fa"]["choose"],
         reply_markup=InlineKeyboardMarkup(keyboard),
     )
 
@@ -42,18 +58,18 @@ async def lang_choice(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
 
     lang_code = query.data.split("_")[1]
-    lang_name = LANG_NAMES.get(lang_code, lang_code)
+    t = TEXTS.get(lang_code, TEXTS["en"])
 
     keyboard = [
         [
             InlineKeyboardButton(
-                f"📖 باز کردن بنی‌آدم ({lang_name})",
-                web_app=WebAppInfo(url=WEBAPP_URL),
+                t["btn"],
+                web_app=WebAppInfo(url=f"{WEBAPP_URL}?lang={lang_code}"),
             )
         ]
     ]
     await query.message.reply_text(
-        f"زبان {lang_name} انتخاب شد. برای باز کردن «بنی‌آدم» اینجا را بزنید:",
+        t["open"],
         reply_markup=InlineKeyboardMarkup(keyboard),
     )
 
