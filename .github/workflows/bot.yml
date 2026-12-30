@@ -1,5 +1,7 @@
 name: Bot
 on:
+  schedule:
+    - cron: '0 */5 * * *'   # هر ۵ ساعت یک بار اجرا می‌شود
   workflow_dispatch:
 jobs:
   run:
